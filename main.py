@@ -7,7 +7,8 @@ aperture, angle, style, props cap, proof detail, headline space,
 sharpness, true color, contact shadow, bans, ratio, frame fill)
 behind 14 swap-only slots, then resolves every slot in one filled
 example on a specific small product. 773 characters, 91 words:
-inside the 780-character gate and the 120-word limit.
+inside the 780-character gate and the 120-word limit. Swap only
+the bracketed slots; every other decision stays locked.
 """
 
 import os
@@ -31,6 +32,8 @@ ENTRY = (
 
 
 def main() -> None:
+    assert len(ENTRY) <= 780, len(ENTRY)
+    assert len(ENTRY.split()) < 120, len(ENTRY.split())
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
